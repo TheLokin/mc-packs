@@ -7,6 +7,6 @@ Removes enchantment exclusivity restrictions, allowing normally incompatible enc
 - **Armor:** Removes exclusivity restrictions between armor enchantments.
 - **Bows:** Allows Infinity and Mending to be used together.
 - **Crossbows:** Allows Multishot and Piercing to be used together.
-- **Damage enchantments:** Allows Sharpness, Smite and Bane of Arthropods to be combined with Impaling, Density and Breach, while the latter three remain mutually exclusive.
+- **Damage enchantments:** Allows Sharpness, Smite, Bane of Arthropods, Impaling, Density and Breach to be combined with each other.
 
 All enchantment effects and maximum levels remain unchanged.
