@@ -1,11 +1,17 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "building",
-  "ingredients": [
-    "minecraft:packed_ice"
+  "group": "ice",
+  "key": {
+    "B": "minecraft:brittle_ice"
+  },
+  "pattern": [
+    "BBB",
+    "BBB",
+    "BBB"
   ],
   "result": {
-    "count": 9,
+    "count": 1,
     "id": "minecraft:ice"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "brittle_ice",
+  "ingredients": [
+    "minecraft:ice"
+  ],
+  "result": {
+    "count": 9,
+    "id": "minecraft:brittle_ice"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_packed_ice": {
+    "has_brittle_ice": {
       "conditions": {
         "items": [
           {
-            "item": "minecraft:packed_ice"
+            "items": "minecraft:brittle_ice"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_packed_ice"
+      "has_brittle_ice"
     ]
   ],
   "rewards": {
