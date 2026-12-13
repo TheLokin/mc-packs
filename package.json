@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "package": "tsx scripts/package.ts",
     "release": "tsx scripts/package.ts --release",
@@ -19,8 +19,8 @@
     "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "eslint": "10.16.0",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
     "eslint-config-protocol": "1.1.0",
     "prettier": "3.10.2",
     "prettier-plugin-multiline-arrays": "4.1.11",
