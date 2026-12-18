@@ -1,7 +1,7 @@
 {
   "project_id": "Z0v4j904",
   "type": "resourcepack",
-  "version_number": "1.0",
+  "version_number": "1.1",
   "game_version": "26.4",
   "builds": {
     "nt": "No Tooltips",

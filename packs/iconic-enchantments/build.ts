@@ -1,8 +1,13 @@
 import type { PackBuilder } from "../../scripts/lib/builder"
 import { Buffer } from "node:buffer"
+import { execFile } from "node:child_process"
 import fs from "node:fs/promises"
+import os from "node:os"
 import path from "node:path"
+import { promisify } from "node:util"
 import sharp from "sharp"
+
+const execFileAsync = promisify(execFile)
 
 type Enchantment = keyof typeof ENCHANTMENT_MAX_LEVELS
 
@@ -66,7 +71,6 @@ const IMPORTANT_ENCHANTMENTS = new Set<Enchantment>([
   "vanishing_curse",
 ])
 
-const LANG_TEMPLATE_DIR = path.join(import.meta.dirname, "templates", "lang")
 const BOOKS_TEMPLATE_DIR = path.join(import.meta.dirname, "templates", "books")
 const ENCHANTMENTS_TEMPLATE_DIR = path.join(import.meta.dirname, "templates", "enchantments")
 
@@ -75,6 +79,9 @@ const MINECRAFT_LANG_DIR = path.posix.join("assets", "minecraft", "lang")
 const MINECRAFT_ITEMS_DIR = path.posix.join("assets", "minecraft", "items")
 const MINECRAFT_MODELS_DIR = path.posix.join("assets", "minecraft", "models")
 const MINECRAFT_TEXTURES_DIR = path.posix.join("assets", "minecraft", "textures")
+
+const RTL_REGEX = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF\u{10E80}-\u{10EFF}\u{1E800}-\u{1EEFF}]/u
+const LETTER_REGEX = /\p{L}/u
 
 class Image {
   readonly data: Buffer
@@ -189,6 +196,63 @@ class Image {
   }
 }
 
+function isRightToLeft(text: string) {
+  for (const character of text) {
+    if (RTL_REGEX.test(character)) return true
+    if (LETTER_REGEX.test(character)) return false
+  }
+
+  return false
+}
+
+async function fetchMinecraftLanguages() {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "iconic-enchantments"))
+
+  try {
+    await execFileAsync("git", [
+      "clone",
+      "--depth",
+      "1",
+      "--filter=blob:none",
+      "--sparse",
+      "--single-branch",
+      "--branch",
+      "assets-json",
+      "https://github.com/misode/mcmeta.git",
+      tmpDir,
+    ])
+
+    await execFileAsync("git", [
+      "-C",
+      tmpDir,
+      "sparse-checkout",
+      "set",
+      "assets/minecraft/lang",
+    ])
+
+    const langDir = path.join(tmpDir, "assets", "minecraft", "lang")
+
+    const filenames = await fs
+      .readdir(langDir)
+      .then((files) => files.filter((filename) => filename !== "deprecated.json"))
+
+    const languages = await Promise.all(
+      filenames.map(async (filename) => {
+        const content = await fs.readFile(path.join(langDir, filename), "utf8")
+
+        return {
+          filename,
+          translations: JSON.parse(content) as Record<string, string>,
+        }
+      }),
+    )
+
+    return languages
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true })
+  }
+}
+
 async function addEnchantmentTooltips(builder: PackBuilder) {
   const enchantments = ENCHANTMENTS.map((enchantment, index) => ({
     enchantment,
@@ -196,25 +260,36 @@ async function addEnchantmentTooltips(builder: PackBuilder) {
     key: `enchantment.minecraft.${enchantment}`,
   }))
 
-  for (const filename of await fs.readdir(LANG_TEMPLATE_DIR)) {
-    const translations = await fs
-      .readFile(path.join(LANG_TEMPLATE_DIR, filename), "utf8")
-      .then((content) => JSON.parse(content))
+  for (const { filename, translations } of await fetchMinecraftLanguages()) {
+    const enchantmentTranslations: Record<string, string> = {}
 
-    const enchantmentTranslations = Object.fromEntries(
-      enchantments.map(({ key, character }) => [
-        key,
-        `\u00A7f${character}\u00A7r ${translations[key]}`,
-      ]),
-    )
+    for (const { key, character } of enchantments) {
+      const translation = translations[key]
+      const fallback = key.charAt(0).toUpperCase() + key.slice(1)
+      const text = translation ?? fallback
+
+      const directionMark = isRightToLeft(text) ? "\u200F" : ""
+
+      enchantmentTranslations[key] = `${directionMark}\u00A7f${character}\u00A7r ${text}`
+    }
 
     builder.file(
       path.posix.join(MINECRAFT_LANG_DIR, filename),
-      `${JSON.stringify(enchantmentTranslations, null, 2)}\n`,
+      `${JSON.stringify(enchantmentTranslations, null, 2).replaceAll("\u200F", "\\u200F")}\n`,
     )
   }
 
-  const providers = []
+  const providers: Array<
+    | { type: "space"; advances: Record<string, number> }
+    | { type: "bitmap"; file: string; ascent: number; height: number; chars: string[] }
+  > = [
+    {
+      type: "space",
+      advances: {
+        "\u200F": 0,
+      },
+    },
+  ]
 
   for (const { enchantment, character } of enchantments) {
     const defaultPath = path.join(ENCHANTMENTS_TEMPLATE_DIR, `${enchantment}.png`)
@@ -243,7 +318,7 @@ async function addEnchantmentTooltips(builder: PackBuilder) {
 
   builder.file(
     path.posix.join(MINECRAFT_FONT_DIR, "default.json"),
-    `${JSON.stringify({ providers }, null, 2)}\n`,
+    `${JSON.stringify({ providers }, null, 2).replaceAll("\u200F", "\\u200F")}\n`,
   )
 }
 
