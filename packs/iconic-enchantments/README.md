@@ -19,14 +19,6 @@ When multiple enchantments share the same priority, their names are sorted alpha
 - **Red:** When the enchantment reaches its maximum obtainable level in Survival mode.
 - **Purple:** When the enchantment exceeds its maximum obtainable level in Survival mode.
 
-## Available Variants
-
-Choose from three variants depending on your preferences:
-
-- **Default (Books & Tooltips):** Includes both the modified enchanted book textures and enchantment icons in tooltips.
-- **Books Only:** Includes the modified enchanted book textures without enchantment icons in tooltips.
-- **Tooltips Only:** Includes enchantment icons in tooltips without modifying enchanted book textures.
-
 ## Credits
 
 Based on [Iconic Enchantments 3D](https://modrinth.com/resourcepack/iconic-enchantments-3d) by **GrakePCH**.

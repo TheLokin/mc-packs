@@ -206,7 +206,7 @@ function isRightToLeft(text: string) {
 }
 
 async function fetchMinecraftLanguages() {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "iconic-enchantments"))
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "iconic-enchantments-"))
 
   try {
     await execFileAsync("git", [
@@ -519,11 +519,7 @@ async function addEnchantmentBooks(builder: PackBuilder) {
   addEnchantmentBookStates(builder)
 }
 
-export default async function build(builder: PackBuilder, buildId?: string) {
-  if (buildId !== "nt") {
-    await addEnchantmentTooltips(builder)
-  }
-  if (buildId !== "t") {
-    await addEnchantmentBooks(builder)
-  }
+export default async function build(builder: PackBuilder) {
+  await addEnchantmentTooltips(builder)
+  await addEnchantmentBooks(builder)
 }
