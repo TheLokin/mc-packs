@@ -1,9 +1,10 @@
 **🗒️ Changelog**
 
 - Updated to Minecraft ${game_version}.
-- Updated Purpur Stairs and Purpur Slab recipes to use only Purpur Blocks, removing the Purpur Pillar variants.
-- Added recipe to craft 4 Magma Cream from a Magma Block.
-- Added seeds drops for Grass, Ferns, Large Ferns, Bushes, Firefly Bushes, Red Shrubs, Nether Sprouts, Crimson Roots and Warped Roots, with Shears required to collect the plants and Short and Tall Dry Grass dropping Sticks.
-- Added recipes to convert Ice into 9 Brittle Ice and 9 Brittle Ice into 1 Ice.
-- Added stonecutting recipes for Snow, Snow Bricks, Snow Brick Stairs, Snow Brick Slab and Snow Brick Wall from Snow Blocks.
-- Changed the Rabbit Hide texture and renamed it to "Lesser Leather". Cows, Mooshrooms, Hoglins, Horses, Donkeys, Mules, Llamas and Trader Llamas now drop Rabbit Hide instead of Leather.
+- Dark Prismarine can now be crafted shapelessly from 8 Prismarine Shards and Black Dye.
+- Glazed Terracotta can now be re-dyed in batches of 8 from any other color.
+- Rooted Dirt can now be crafted from Dirt and Hanging Roots.
+- Hanging Roots now drop 0–2 Sticks when broken without Shears.
+- Pale Hanging Moss, Twisting Vines and Weeping Vines can now be collected with Shears instead of requiring Silk Touch and Small Dripleaf can now be collected with Shears or Silk Touch.
+- Bush, Firefly Bush, Red Shrub, Crimson Roots and Warped Roots can now also be collected with Silk Touch.
+- Coral, Coral Fans and Coral Wall Fans can now be collected with Shears or Silk Touch. Dead Coral, Dead Coral Fans and Dead Coral Wall Fans can now also be mined with a Silk Touch hoe in addition to a pickaxe.

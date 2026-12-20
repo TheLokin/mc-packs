@@ -2,7 +2,13 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": "minecraft:tool/can_shear",
+      "condition": {
+        "type": "minecraft:any_of",
+        "terms": [
+          "minecraft:tool/can_shear",
+          "minecraft:tool/can_silk_touch"
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -17,7 +23,13 @@
         "terms": [
           {
             "type": "minecraft:inverted",
-            "term": "minecraft:tool/can_shear"
+            "term": {
+              "type": "minecraft:any_of",
+              "terms": [
+                "minecraft:tool/can_shear",
+                "minecraft:tool/can_silk_touch"
+              ]
+            }
           },
           {
             "type": "minecraft:survives_explosion"
