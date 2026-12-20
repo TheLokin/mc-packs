@@ -256,7 +256,7 @@ async function fetchMinecraftLanguages() {
 async function addEnchantmentTooltips(builder: PackBuilder) {
   const enchantments = ENCHANTMENTS.map((enchantment, index) => ({
     enchantment,
-    character: String.fromCodePoint(0xe000 + index),
+    character: String.fromCodePoint(0xefa1 + index),
     key: `enchantment.minecraft.${enchantment}`,
   }))
 
